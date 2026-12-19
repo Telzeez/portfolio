@@ -12,147 +12,287 @@ import {
   Zap,
 } from "lucide-react";
 
+
 const Projects = () => {
   const [activeFilter, setActiveFilter] = useState("all");
-  const [showAll, setShowAll] = useState(false); // Controls "See More"
-const projects = [
-  {
-    id: 1, // was 7
-    title: "Audira Landing Page",
-    description:
-      "A modern, responsive landing page with engaging UI and smooth performance.",
-    category: "frontend",
-    tags: ["React", "Tailwind CSS", "Vite"],
-    image: "/projects/audira.webp",
-    github: "https://github.com/Telzeez/audira_landing_page",
-    live: "https://audira-landing-page.vercel.app/",
-    featured: true,
-    year: "2026",
-    highlights: ["Responsive UI", "Modern Design", "Fast Load Times"],
-  },
-  {
-    id: 2, // was 1
-    title: "E-Commerce Platform",
-    description:
-      "A full-featured online shopping platform with cart, payment integration, and admin dashboard.",
-    category: "fullstack",
-    tags: ["React", "Node.js", "MongoDB", "Stripe"],
-    image: "/projects/ecommerce.webp",
-    github: "https://github.com/Telzeez/portfolio",
-    live: "https://husniyyah-luxe-design.vercel.app/",
-    featured: true,
-    year: "2025",
-    highlights: [
-      "Payment Processing",
-      "Real-time Updates",
-      "Admin Dashboard",
-    ],
-  },
-  {
-    id: 3, // was 3 (already 3, but kept as is)
-    title: "Portfolio Website",
-    description:
-      "Modern portfolio website with animations, dark mode, and responsive design.",
-    category: "frontend",
-    tags: ["React", "Tailwind", "Framer Motion", "GSAP"],
-    image: "/projects/portfolio.webp",
-    github: "https://github.com/Telzeez/portfolio",
-    live: "https://portfolio-abdlazeez-s-projects.vercel.app/",
-    featured: true,
-    year: "2025",
-    highlights: ["Animations", "Dark Mode", "Responsive"],
-  },
-  {
-    id: 4, // was 8
-    title: "Blog Website",
-    description:
-      "A website that allow you to tell us the resources you have used to learn a skill for others to learn from.",
-    category: "fullstack",
-    tags: ["React", "RestAPI", "Mongo DB", "Express"],
-    image: "/projects/blogit.webp",
-    github: "https://github.com/Telzeez/blogit",
-    live: "https://blogitformejoor.vercel.app/",
-    featured: false,
-    year: "2026",
-    highlights: ["Full stack dev", "jwt Auth", "Databases"],
-  },
-  {
-    id: 5, // was 9 (PayGo moved up)
-    title: "PayGo solar metering",
-    description:
-      "is an automated local energy marketplace and smart metering system",
-    category: "fullstack",
-    tags: ["React", "Next", "Postgres", "Express", "Paystack", "Mqqt"],
-    image: "/projects/paygo.webp",
-    github: "https://github.com/Telzeez/PayGo_Frontend",
-    live: "https://pay-go-frontend.vercel.app/",
-    featured: true,
-    year: "2026",
-    highlights: [
-      "Hardware Integration",
-      "Real-time Updates",
-      "Admin Dashboard",
-      "market place",
-      "documentation",
-    ],
-  },
-  {
-    id: 6, // was 2
-    title: "Task Management App",
-    description:
-      "Collaborative project management tool with drag-drop interface and team features.",
-    category: "frontend",
-    tags: ["React", "TypeScript", "Tailwind", "DnD"],
-    image: "/projects/taskapp.jpg",
-    github: "https://github.com/Telzeez/task-app",
-    live: "https://taskapp-demo.com",
-    featured: true,
-    year: "2025",
-    highlights: ["Drag & Drop", "Team Collaboration", "Real-time Sync"],
-  },
-  {
-    id: 7, // was 4
-    title: "Weather Dashboard",
-    description:
-      "Real-time weather application with forecasts, maps, and location-based services.",
-    category: "frontend",
-    tags: ["Next.js", "API", "Chart.js", "Geolocation"],
-    image: "/projects/weather.jpg",
-    github: "https://github.com/Telzeez/weather-app",
-    live: "https://weather-demo.com",
-    featured: false,
-    year: "2025",
-    highlights: ["Real-time Data", "Interactive Maps", "Forecasts"],
-  },
-  {
-    id: 8, // was 5
-    title: "Social Media Dashboard",
-    description:
-      "Analytics dashboard for social media metrics with data visualization and reports.",
-    category: "fullstack",
-    tags: ["React", "Express", "PostgreSQL", "D3.js"],
-    image: "/projects/dashboard.jpg",
-    github: "https://github.com/Telzeez/social-dashboard",
-    live: "https://dashboard-demo.com",
-    featured: true,
-    year: "2026",
-    highlights: ["Data Visualization", "Analytics", "Export Reports"],
-  },
-  {
-    id: 9, // was 6
-    title: "AI Content Generator",
-    description:
-      "AI-powered content creation tool with text generation and image synthesis.",
-    category: "ai",
-    tags: ["Python", "FastAPI", "React", "OpenAI"],
-    image: "/projects/ai-tool.jpg",
-    github: "https://github.com/username/ai-generator",
-    live: "https://ai-demo.com",
-    featured: false,
-    year: "2026",
-    highlights: ["AI Integration", "Content Generation", "Custom Models"],
-  },
-];
+  const [showAll, setShowAll] = useState(false);
+
+  const projects = [
+    {
+      id: 1,
+      title: "STEM Edge — Education Management Platform",
+      description:
+        "A comprehensive education platform connecting students, tutors, parents, and administrators through learning management, CBT examinations, academic tracking, and administrative tools.",
+      category: "fullstack",
+      tags: [
+        "Next.js",
+        "React",
+        "TypeScript",
+        "NestJS",
+        "PostgreSQL",
+        "Prisma",
+      ],
+      image: "/projects/stemedge.webp",
+      github: "https://github.com/Telzeez/StemEdge",
+      live: "https://stemedge.com.ng",
+      featured: true,
+      year: "2026",
+      highlights: [
+        "Role-Based Authentication",
+        "CBT Examination System",
+        "Student Management",
+        "Parent & Tutor Dashboards",
+        "REST API Development",
+        "Database Design",
+      ],
+    },
+    {
+      id: 2,
+      title: "PayGo — Smart Solar Energy Platform",
+      description:
+        "A smart prepaid energy metering and billing platform that connects energy consumers, payment processing, and connected metering hardware for improved energy management.",
+      category: "fullstack",
+      tags: [
+        "Next.js",
+        "React",
+        "PostgreSQL",
+        "Node.js",
+        "Paystack",
+        "IoT",
+      ],
+      image: "/projects/paygo.webp",
+      github: "https://github.com/Telzeez/PayGo_Frontend",
+      live: "https://pay-go-frontend.vercel.app/",
+      featured: true,
+      year: "2026",
+      highlights: [
+        "Smart Meter Integration",
+        "Prepaid Energy Billing",
+        "Payment Integration",
+        "Real-Time Monitoring",
+        "Energy Management",
+      ],
+    },
+    {
+      id: 3,
+      title: "Advertava — Full-Stack Web Platform",
+      description:
+        "A full-stack web application built with Next.js and NestJS, featuring Auth0 authentication and documented backend APIs using Swagger.",
+      category: "fullstack",
+      tags: [
+        "Next.js",
+        "NestJS",
+        "TypeScript",
+        "Auth0",
+        "Swagger",
+        "REST API",
+      ],
+      image: "/projects/advertava.webp",
+      github: "",
+      live: "https://advertava.com",
+      featured: true,
+      year: "2026",
+      highlights: [
+        "Full-Stack Development",
+        "Auth0 Authentication",
+        "API Documentation",
+        "Backend Architecture",
+        "Next.js Frontend",
+      ],
+    },
+    {
+      id: 4,
+      title: "E-Commerce Platform",
+      description:
+        "An online shopping platform featuring product discovery, shopping cart functionality, payment integration, and administrative management.",
+      category: "fullstack",
+      tags: [
+        "React",
+        "Node.js",
+        "MongoDB",
+        "Stripe",
+      ],
+      image: "/projects/ecommerce.webp",
+      github: "https://github.com/Telzeez/portfolio",
+      live: "https://husniyyah-luxe-design.vercel.app/",
+      featured: true,
+      year: "2025",
+      highlights: [
+        "Shopping Cart",
+        "Payment Integration",
+        "Product Management",
+        "Admin Dashboard",
+      ],
+    },
+    {
+      id: 5,
+      title: "BlogIt — Learning Resource Platform",
+      description:
+        "A community-driven platform where learners can share useful resources, tools, and materials that helped them develop new skills.",
+      category: "fullstack",
+      tags: [
+        "React",
+        "Express.js",
+        "MongoDB",
+        "REST API",
+        "JWT",
+      ],
+      image: "/projects/blogit.webp",
+      github: "https://github.com/Telzeez/blogit",
+      live: "https://blogitformejoor.vercel.app/",
+      featured: true,
+      year: "2026",
+      highlights: [
+        "User Authentication",
+        "Resource Sharing",
+        "REST API",
+        "Database Integration",
+      ],
+    },
+    {
+      id: 6,
+      title: "Social Media Analytics Dashboard",
+      description:
+        "An analytics dashboard for tracking social media performance, exploring engagement metrics, and generating data-driven reports.",
+      category: "fullstack",
+      tags: [
+        "React",
+        "Express",
+        "PostgreSQL",
+        "D3.js",
+      ],
+      image: "/projects/dashboard.jpg",
+      github: "https://github.com/Telzeez/social-dashboard",
+      live: "https://dashboard-demo.com",
+      featured: false,
+      year: "2026",
+      highlights: [
+        "Data Visualization",
+        "Performance Analytics",
+        "Interactive Charts",
+        "Report Generation",
+      ],
+    },
+    {
+      id: 7,
+      title: "Audira — Landing Page",
+      description:
+        "A modern, responsive landing page designed to communicate a product's value through clean layouts, engaging visuals, and smooth interactions.",
+      category: "frontend",
+      tags: [
+        "React",
+        "Tailwind CSS",
+        "Vite",
+      ],
+      image: "/projects/audira.webp",
+      github: "https://github.com/Telzeez/audira_landing_page",
+      live: "https://audira-landing-page.vercel.app/",
+      featured: true,
+      year: "2026",
+      highlights: [
+        "Responsive Design",
+        "Modern UI",
+        "Smooth Interactions",
+        "Performance Optimization",
+      ],
+    },
+    {
+      id: 8,
+      title: "Personal Portfolio Website",
+      description:
+        "A personal developer portfolio showcasing projects, technical skills, and experience through a responsive interface and interactive animations.",
+      category: "frontend",
+      tags: [
+        "React",
+        "Tailwind CSS",
+        "Framer Motion",
+        "GSAP",
+      ],
+      image: "/projects/portfolio.webp",
+      github: "https://github.com/Telzeez/portfolio",
+      live: "https://portfolio-abdlazeez-s-projects.vercel.app/",
+      featured: false,
+      year: "2025",
+      highlights: [
+        "Interactive Animations",
+        "Dark Mode",
+        "Responsive Layout",
+        "Project Showcase",
+      ],
+    },
+    {
+      id: 9,
+      title: "Task Management Application",
+      description:
+        "A task management interface designed to help users organize projects, manage tasks, and coordinate work through an interactive workflow.",
+      category: "frontend",
+      tags: [
+        "React",
+        "TypeScript",
+        "Tailwind CSS",
+        "Drag and Drop",
+      ],
+      image: "/projects/taskapp.jpg",
+      github: "https://github.com/Telzeez/task-app",
+      live: "https://taskapp-demo.com",
+      featured: false,
+      year: "2025",
+      highlights: [
+        "Drag-and-Drop Interface",
+        "Task Organization",
+        "Project Management",
+        "Interactive UI",
+      ],
+    },
+    {
+      id: 10,
+      title: "AI Content Generator",
+      description:
+        "An AI-powered content creation application designed to help users generate written content and explore automated creative workflows.",
+      category: "ai",
+      tags: [
+        "Python",
+        "FastAPI",
+        "React",
+        "OpenAI",
+      ],
+      image: "/projects/ai-tool.jpg",
+      github: "https://github.com/username/ai-generator",
+      live: "https://ai-demo.com",
+      featured: false,
+      year: "2026",
+      highlights: [
+        "AI Integration",
+        "Automated Content Generation",
+        "API Integration",
+      ],
+    },
+    {
+      id: 11,
+      title: "Weather Dashboard",
+      description:
+        "A weather application presenting current conditions and forecasts through location-based data and an interactive dashboard.",
+      category: "frontend",
+      tags: [
+        "Next.js",
+        "Weather API",
+        "Chart.js",
+        "Geolocation",
+      ],
+      image: "/projects/weather.jpg",
+      github: "https://github.com/Telzeez/weather-app",
+      live: "https://weather-demo.com",
+      featured: false,
+      year: "2025",
+      highlights: [
+        "Weather API Integration",
+        "Location-Based Forecasts",
+        "Data Visualization",
+      ],
+    },
+  ];
+
+
 
 const filters = [
   { id: "all", label: "All Projects", count: projects.length },
@@ -178,12 +318,13 @@ const filters = [
   },
 ];
 
-  const filteredProjects =
-    activeFilter === "all"
-      ? projects
-      : activeFilter === "featured"
-        ? projects.filter((p) => p.featured)
-        : projects.filter((p) => p.category === activeFilter);
+  let filteredProjects = projects;
+
+  if (activeFilter === "featured") {
+    filteredProjects = projects.filter((p) => p.featured);
+  } else if (activeFilter !== "all") {
+    filteredProjects = projects.filter((p) => p.category === activeFilter);
+  }
 
   // Initial number of projects to show (mobile friendly)
   const initialCount = 3;
