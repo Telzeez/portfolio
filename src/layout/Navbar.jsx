@@ -1,5 +1,5 @@
-import React, { useState, useEffect } from "react";
-import { Menu, X, Sun, Moon, Mail, ChevronRight } from "lucide-react";
+import React, { useEffect, useState } from "react";
+import { Menu, X, Sun, Moon, Mail, ArrowUpRight } from "lucide-react";
 import useDarkMode from "@/hooks/useDarkMode";
 import new_logo from "@/assets/images/new_logo.svg";
 
@@ -19,21 +19,31 @@ const Navbar = () => {
 
   useEffect(() => {
     setMounted(true);
-    const handleScroll = () => setScrolled(window.scrollY > 20);
-    window.addEventListener("scroll", handleScroll);
+    const handleScroll = () => setScrolled(window.scrollY > 16);
+    handleScroll();
+    window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
-  const toggleMobileMenu = () => setIsMobileMenuOpen(!isMobileMenuOpen);
+  useEffect(() => {
+    if (!isMobileMenuOpen) return;
+    const closeOnEscape = (event) => {
+      if (event.key === "Escape") setIsMobileMenuOpen(false);
+    };
+    document.addEventListener("keydown", closeOnEscape);
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.removeEventListener("keydown", closeOnEscape);
+      document.body.style.overflow = "";
+    };
+  }, [isMobileMenuOpen]);
+
   const closeMobileMenu = () => setIsMobileMenuOpen(false);
 
-  const handleContactClick = (e) => {
-    e.preventDefault();
+  const handleContactClick = (event) => {
+    event.preventDefault();
     closeMobileMenu();
-    const contactSection = document.getElementById("contact");
-    if (contactSection) {
-      contactSection.scrollIntoView({ behavior: "smooth" });
-    }
+    document.getElementById("contact")?.scrollIntoView({ behavior: "smooth" });
   };
 
   const scrollToTop = () => {
@@ -41,164 +51,117 @@ const Navbar = () => {
     closeMobileMenu();
   };
 
+  const themeButton = (
+    <button
+      type="button"
+      onClick={toggleTheme}
+      className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-slate-200/80 bg-white/80 text-slate-600 transition-colors hover:border-blue-200 hover:bg-blue-50 hover:text-blue-700 dark:border-slate-700 dark:bg-slate-900/80 dark:text-slate-300 dark:hover:border-blue-800 dark:hover:bg-blue-950/60 dark:hover:text-blue-300"
+      aria-label={theme === "dark" ? "Switch to light mode" : "Switch to dark mode"}
+    >
+      {theme === "dark" ? <Sun size={17} /> : <Moon size={17} />}
+    </button>
+  );
+
   if (!mounted) {
     return (
-      <header className="fixed top-0 left-0 right-0 z-50 py-4 bg-background/80 backdrop-blur-xl border-b border-border/30 mb-2">
-        <div className="mx-auto px-6 max-w-7xl w-full h-16"></div>
+      <header className="fixed inset-x-0 top-0 z-50 border-b border-slate-200/70 bg-white/95 py-3 backdrop-blur-xl dark:border-slate-800 dark:bg-slate-950/95">
+        <div className="mx-auto h-12 max-w-7xl px-5 sm:px-8" />
       </header>
     );
   }
 
   return (
     <header
-        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
-          scrolled
-            ? "py-3 bg-background/95 backdrop-blur-xl shadow-lg shadow-black/5 dark:shadow-white/5 border-b border-border/30"
-            : "py-4 bg-background/90 backdrop-blur-xl border-b border-border/20"
-        }`}
-      >
-        {/* added 'relative' here so the absolute mobile name centers perfectly inside this container */}
-        <div className="mx-auto px-6 max-w-7xl w-full flex items-center justify-between relative">
-          
-          {/* Logo & Desktop Name Container */}
-          <button
-            onClick={scrollToTop}
-            className="flex items-center gap-3 group z-10"
-            aria-label="Go to top"
+      className={
+        "fixed inset-x-0 top-0 z-50 border-b transition-all duration-300 " +
+        (scrolled
+          ? "border-slate-200/80 bg-white/95 py-2 shadow-sm shadow-slate-900/5 backdrop-blur-xl dark:border-slate-800 dark:bg-slate-950/95 dark:shadow-black/20"
+          : "border-slate-200/60 bg-white/85 py-3 backdrop-blur-lg dark:border-slate-800/70 dark:bg-slate-950/85")
+      }
+    >
+      <div className="relative mx-auto flex w-full max-w-7xl items-center justify-between px-5 sm:px-8">
+        <button
+          type="button"
+          onClick={scrollToTop}
+          className="group inline-flex items-center gap-3 rounded-lg text-left"
+          aria-label="Telzeez — back to home"
+        >
+          <img
+            src={new_logo}
+            alt=""
+            className="h-10 w-10 rounded-xl object-contain ring-1 ring-slate-200 transition group-hover:ring-blue-300 dark:ring-slate-700 dark:group-hover:ring-blue-700"
+          />
+          <span className="text-[1.35rem] font-bold tracking-[-0.055em] text-slate-950 dark:text-white">
+            Telz<span className="text-blue-700 dark:text-blue-400">ee</span>z
+            <span className="text-blue-700 dark:text-blue-400">.</span>
+          </span>
+        </button>
+
+        <nav aria-label="Main navigation" className="hidden items-center gap-1 lg:flex">
+          {navItems.map((item) => (
+            <a
+              key={item.navName}
+              href={item.href}
+              onClick={closeMobileMenu}
+              className="rounded-full px-3.5 py-2 text-[13px] font-medium text-slate-600 transition-colors hover:bg-blue-50 hover:text-blue-800 dark:text-slate-300 dark:hover:bg-blue-950/60 dark:hover:text-blue-300"
+            >
+              {item.navName}
+            </a>
+          ))}
+        </nav>
+
+        <div className="flex items-center gap-2">
+          <div className="hidden lg:block">{themeButton}</div>
+          <a
+            href="#contact"
+            onClick={handleContactClick}
+            className="hidden items-center gap-2 rounded-full bg-blue-700 px-5 py-2.5 text-sm font-semibold text-white shadow-sm shadow-blue-900/15 transition hover:-translate-y-0.5 hover:bg-blue-800 hover:shadow-md hover:shadow-blue-900/20 lg:inline-flex dark:bg-blue-600 dark:hover:bg-blue-500"
           >
-            <div className="relative">
-              <img
-                src={new_logo}
-                alt="Developer Logo"
-                className={`w-10 h-10 rounded-full border-2 transition-all duration-300 ${
-                  scrolled
-                    ? "border-primary/30 group-hover:border-primary/60"
-                    : "border-primary/20 group-hover:border-primary/50"
-                }`}
-              />
-              <div className="absolute -inset-1 rounded-full bg-primary/5 blur-md group-hover:bg-primary/10 transition-all duration-300"></div>
-            </div>
-            {/* Desktop Only Name */}
-            <div className="hidden lg:flex flex-col items-start">
-              <span className="text-2xl font-bold text-foreground group-hover:text-primary transition-colors duration-300">
-                Telz<span className="text-primary">ee</span>z
-                <span className="text-primary">.</span>
-              </span>
-            </div>
+            <Mail size={15} />
+            Let's talk
+            <ArrowUpRight size={15} />
+          </a>
+
+          <div className="lg:hidden">{themeButton}</div>
+          <button
+            type="button"
+            onClick={() => setIsMobileMenuOpen((open) => !open)}
+            className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-slate-200 bg-white text-slate-700 transition hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800 lg:hidden"
+            aria-label={isMobileMenuOpen ? "Close navigation menu" : "Open navigation menu"}
+            aria-expanded={isMobileMenuOpen}
+          >
+            {isMobileMenuOpen ? <X size={19} /> : <Menu size={19} />}
           </button>
-
-          {/* NEW: Centered Mobile Name (visible on mobile/tablet, hidden on desktop layout) */}
-          <div className="absolute left-1/2 transform -translate-x-1/2 pointer-events-none lg:hidden flex items-center">
-            <span className="text-2xl font-bold text-foreground">
-              Telz<span className="text-primary">ee</span>z
-              <span className="text-primary">.</span>
-            </span>
-          </div>
-
-          {/* Desktop Navigation & Actions */}
-          <div className="flex items-center gap-4 z-10">
-            <nav className="hidden lg:flex items-center gap-6">
-              {navItems.map((item) => (
-                <a
-                  key={item.navName}
-                  href={item.href}
-                  className="relative text-sm font-medium text-muted-foreground hover:text-primary transition-all duration-300 px-3 py-2 rounded-lg hover:bg-secondary/30 group"
-                  onClick={closeMobileMenu}
-                >
-                  {item.navName}
-                  <span className="absolute bottom-0 left-1/2 transform -translate-x-1/2 w-0 h-0.5 bg-primary rounded-full group-hover:w-4 transition-all duration-300"></span>
-                  <span className="absolute -inset-1 rounded-lg bg-primary/0 group-hover:bg-primary/5 transition-all duration-300"></span>
-                </a>
-              ))}
-            </nav>
-
-            <div className="hidden lg:flex items-center gap-3 ml-4">
-              <button
-                onClick={handleContactClick}
-                className="btn-primary flex items-center gap-2 group"
-              >
-                <Mail className="h-4 w-4" />
-                Contact Me
-                <ChevronRight className="h-3 w-3 transition-transform group-hover:translate-x-1" />
-              </button>
-
-              <button
-                onClick={toggleTheme}
-                className="relative p-2 rounded-xl hover:bg-secondary/50 transition-all duration-300 group"
-                aria-label={`Switch to ${theme === "dark" ? "light" : "dark"} mode`}
-              >
-                <div className="absolute inset-0 rounded-xl bg-primary/0 group-hover:bg-primary/5 transition-all duration-300"></div>
-                {theme === "dark" ? (
-                  <Sun className="h-5 w-5 text-primary" />
-                ) : (
-                  <Moon className="h-5 w-5 text-muted-foreground" />
-                )}
-              </button>
-            </div>
-
-            {/* Light/Dark mode toggle button for Mobile (Added so mobile users can switch themes too!) */}
-            <button
-              onClick={toggleTheme}
-              className="lg:hidden p-2 rounded-xl hover:bg-secondary/50 transition-all duration-300"
-              aria-label="Toggle theme"
-            >
-              {theme === "dark" ? (
-                <Sun className="h-5 w-5 text-primary" />
-              ) : (
-                <Moon className="h-5 w-5 text-muted-foreground" />
-              )}
-            </button>
-
-            {/* Mobile menu button */}
-            <button
-              onClick={toggleMobileMenu}
-              className="lg:hidden p-2 rounded-xl hover:bg-secondary/50 transition-all duration-300"
-              aria-label="Toggle menu"
-            >
-              {isMobileMenuOpen ? (
-                <X className="h-6 w-6 text-muted-foreground" />
-              ) : (
-                <Menu className="h-6 w-6 text-muted-foreground" />
-              )}
-            </button>
-          </div>
         </div>
+      </div>
 
-        {/* Mobile Navigation Dropdown Menu */}
-        {isMobileMenuOpen && (
-          <div className="lg:hidden absolute top-full left-0 right-0 bg-background/95 backdrop-blur-xl border-b border-border/30 animate-fade-down">
-            <div className="px-6 py-8">
-              <nav className="mb-8">
-                <div className="grid grid-cols-2 gap-3">
-                  {navItems.map((item) => (
-                    <a
-                      key={item.navName}
-                      href={item.href}
-                      onClick={closeMobileMenu}
-                      className="flex items-center justify-center p-4 text-center rounded-xl text-muted-foreground hover:text-primary hover:bg-secondary/30 transition-all duration-300 border border-border/30 hover:border-primary/30 group"
-                    >
-                      <span className="text-sm font-medium">
-                        {item.navName}
-                      </span>
-                      <ChevronRight className="h-3 w-3 ml-2 opacity-0 group-hover:opacity-100 transition-all duration-300" />
-                    </a>
-                  ))}
-                </div>
-              </nav>
-
-              <div className="flex flex-col gap-4">
-                <button
-                  onClick={handleContactClick}
-                  className="w-full btn-primary flex items-center justify-center gap-2 py-4"
-                >
-                  <Mail className="h-4 w-4" />
-                  Contact Me
-                </button>
-              </div>
-            </div>
-          </div>
-        )}
-      </header>
+      {isMobileMenuOpen && (
+        <div className="absolute inset-x-0 top-full border-b border-slate-200 bg-white shadow-xl shadow-slate-900/10 dark:border-slate-800 dark:bg-slate-950 dark:shadow-black/30 lg:hidden">
+          <nav aria-label="Mobile navigation" className="mx-auto grid max-w-7xl gap-1 px-5 py-4 sm:px-8">
+            {navItems.map((item, index) => (
+              <a
+                key={item.navName}
+                href={item.href}
+                onClick={closeMobileMenu}
+                className="flex items-center justify-between rounded-xl px-4 py-3 text-sm font-medium text-slate-700 transition hover:bg-blue-50 hover:text-blue-800 dark:text-slate-200 dark:hover:bg-blue-950/60 dark:hover:text-blue-300"
+              >
+                <span>{item.navName}</span>
+                <span className="text-xs text-slate-400">0{index + 1}</span>
+              </a>
+            ))}
+            <a
+              href="#contact"
+              onClick={handleContactClick}
+              className="mt-2 inline-flex items-center justify-center gap-2 rounded-xl bg-blue-700 px-4 py-3 text-sm font-semibold text-white transition hover:bg-blue-800 dark:bg-blue-600 dark:hover:bg-blue-500"
+            >
+              <Mail size={16} />
+              Let's talk
+              <ArrowUpRight size={15} />
+            </a>
+          </nav>
+        </div>
+      )}
+    </header>
   );
 };
 
