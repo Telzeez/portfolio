@@ -1,112 +1,123 @@
-# Abdlazeez Portfolio Website
+# Telzeez — Personal Portfolio
 
-A modern, responsive portfolio website built with React, Tailwind CSS v4, and featuring glass morphism design with smooth animations.
+A personal portfolio showcasing my work across software development, systems integration, and engineering. Built to present selected projects, technical experience, and ways to get in touch.
 
-![Portfolio Preview](public/heroimage/Heroimage.webp)
+<p align="center">
+  <img src="public/Heroimage.webp" alt="Portfolio preview" width="100%" />
+</p>
 
-## 🚀 Features
-
-- **Modern Design**: Glass morphism effects with backdrop blur
-- **Dark/Light Mode**: Theme switching with system preference detection
-- **Fully Responsive**: Works on all devices from mobile to desktop
-- **Smooth Animations**: Entrance and hover animations using CSS
-- **Interactive Components**: 
-  - Animated tech stack with infinite scroll
-  - Floating profile image
-  - Glass-effect navigation
-  - Contact and download buttons
-
-## 📁 Project Structure
-
-```
-+---public
-|   |   Heroimage.webp
-|
-\---src
-    |   App.jsx
-    |   index.css
-    |   main.jsx
-    |
-    +---assets
-    +---hooks
-    |       useDarkMode.js
-    |       useScrollAnimation.js
-    |
-    +---layout
-    |       Footer.jsx
-    |       Navbar.jsx
-    |
-    \---sections
-            About.jsx
-            Certifications.jsx
-            Contact.jsx
-            Hero.jsx
-            Projects.jsx
-            Testimonials.jsx
-```
-
-## 🛠️ Technologies Used
-
-- **React 18** - Frontend library
-- **Tailwind CSS v4** - Utility-first CSS framework
-- **Lucide React** - Icon library
-- **CSS Animations** - Custom keyframe animations
-
-## 🎨 Design Features
-
-### Color Theme
-- Primary: Blue gradient (`#3b82f6` to `#60a5fa`)
-- Dark mode optimized
-- Glass effect backgrounds
-- Smooth theme transitions
-
-### Animations
-- Entrance animations (fade-up, fade-down, scale-in)
-- Floating profile image
-- Infinite tech stack scroll
-- Button hover effects
-- Smooth page transitions
-
-## ⚙️ Installation
-
-1. **Clone the repository**
-```bash
-git clone <https://github.com/Telzeez/portfolio.git>
-cd portfolio-website
-```
-
-2. **Install dependencies**
-```bash
-npm install
-```
-
-4. **Start the development server**
-```bash
-npm run dev
-```
-
-
-## 📄 License
-
-MIT License - feel free to use this template for your portfolio.
-
-## 👤 Author
-
-**Abdlazeez**
-- Portfolio: https://portfolio-6wnbijcth-abdlazeez-s-projects.vercel.app/
-- GitHub: https://github.com/Telzeez/portfolio
-- LinkedIn: www.linkedin.com/in/abdlazeezolasunkanmi
+<p align="center">
+  <a href="https://telzeez.is-a.dev">Live portfolio</a>
+  &nbsp;·&nbsp;
+  <a href="https://github.com/Telzeez">GitHub</a>
+  &nbsp;·&nbsp;
+  <a href="mailto:abdlazeezolasunkanmi@gmail.com">Email</a>
+</p>
 
 ---
 
-## 🎉 Quick Start
+## Overview
+
+The site is designed as a clear, responsive introduction to my work and interests. It brings together selected projects, an overview of my background, certifications, and contact information.
+
+### Highlights
+
+- Responsive layouts for mobile, tablet, and desktop
+- Light and dark themes
+- Project and certification sections
+- Contact form and direct email link
+- Downloadable résumé
+- Subtle transitions and interface animations
+- Accessible navigation with a mobile menu
+
+## Technology
+
+| Area | Tools |
+|---|---|
+| UI | React 19 |
+| Styling | Tailwind CSS 4 |
+| Build tooling | Vite 7 |
+| Icons | Lucide React |
+| Forms | Formspree React |
+| Language | JavaScript (ES modules) |
+
+## Design direction
+
+The visual system uses a restrained palette intended to keep the content readable and the interface consistent.
+
+| Role | Color |
+|---|---|
+| Deep navy | `#0B1730` |
+| Primary cobalt | `#1D4ED8` |
+| Light surface | `#F8FAFC` |
+| Slate text | `#475569` |
+| White | `#FFFFFF` |
+
+The palette is paired with generous spacing, clear typography, subtle borders, and restrained motion. Dark mode uses deeper slate and navy surfaces while preserving contrast.
+
+## Run locally
+
+### Requirements
+
+- Node.js (LTS recommended)
+- npm
+
+### Setup
 
 ```bash
-# Clone and run
-git clone https://github.com/Telzeez/portfolio
-cd portfolio-website
+git clone https://github.com/Telzeez/portfolio.git
+cd portfolio
 npm install
 npm run dev
+```
+
+Vite will print the local development URL in your terminal.
+
+### Production build
+
+```bash
+npm run build
+npm run preview
+```
+
+### Lint
+
+```bash
+npm run lint
+```
+
+## Project structure
+
+```text
+public/
+  Heroimage.webp
+  projects/
+  resume.pdf
+
+src/
+  assets/
+  hooks/
+  layout/
+    Navbar.jsx
+    Footer.jsx
+  sections/
+  App.jsx
+  index.css
+  main.jsx
+```
+
+## Contact
+
+**Abdlazeez Olasunkanmi**  
+Electrical & Electronics Engineer · Software Developer
+
+- Portfolio: [telzeez.is-a.dev](https://telzeez.is-a.dev)
+- GitHub: [@Telzeez](https://github.com/Telzeez)
+- LinkedIn: [linkedin.com/in/telzeez](https://www.linkedin.com/in/telzeez)
+- Email: [abdlazeezolasunkanmi@gmail.com](mailto:abdlazeezolasunkanmi@gmail.com)
 
 ---
 
+<p align="center">
+  Built with React, thoughtful iteration, and a focus on practical engineering.
+</p>
