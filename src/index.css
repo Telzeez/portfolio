@@ -186,9 +186,13 @@
     word-break: break-word;
   }
   
-  img, svg, video {
+  img, video {
     max-width: 100%;
     height: auto;
+  }
+
+  svg {
+    flex-shrink: 0;
   }
 
   /* Optimized Animation Durations - FIXED VERSION */
