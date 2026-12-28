@@ -14,9 +14,9 @@ import {
 import useScrollAnimation from '@/hooks/useScrollAnimation';
 
 const AboutSection = () => {
-  const [aboutRef, aboutVisible] = useScrollAnimation({ threshold: 0.2 });
-  const [leftRef, leftVisible] = useScrollAnimation({ threshold: 0.3 });
-  const [rightRef, rightVisible] = useScrollAnimation({ threshold: 0.3 });
+  const [aboutRef, aboutVisible] = useScrollAnimation({ threshold: 0.1 });
+  const [leftRef, leftVisible] = useScrollAnimation({ threshold: 0.1 });
+  const [rightRef, rightVisible] = useScrollAnimation({ threshold: 0.1 });
 
   const technicalAreas = [
     {
@@ -93,15 +93,13 @@ const AboutSection = () => {
     <section
       id="about"
       ref={aboutRef}
-      className={`py-20 px-4 md:px-8 bg-background transition-all duration-1000 ${
-        aboutVisible ? 'opacity-100' : 'opacity-0'
-      }`}
+      className="py-14 md:py-16 px-4 md:px-8 bg-background"
     >
       <div className="max-w-7xl mx-auto">
 
         {/* Section heading */}
         <div
-          className={`text-center mb-16 scroll-animate ${
+          className={`text-center mb-10 scroll-animate ${
             aboutVisible ? 'scroll-animate-visible' : ''
           }`}
         >
@@ -122,14 +120,14 @@ const AboutSection = () => {
           </p>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-8">
 
           {/* Left column */}
-          <div ref={leftRef} className="space-y-12">
+          <div ref={leftRef} className="space-y-6">
 
             {/* Journey */}
             <div
-              className={`glass-panel p-8 rounded-2xl scroll-animate ${
+              className={`glass-panel p-5 sm:p-6 rounded-2xl scroll-animate ${
                 leftVisible ? 'scroll-animate-visible stagger-1' : ''
               }`}
             >
@@ -168,16 +166,16 @@ const AboutSection = () => {
 
             {/* Technical areas */}
             <div
-              className={`glass-panel p-8 rounded-2xl scroll-animate ${
+              className={`glass-panel p-5 sm:p-6 rounded-2xl scroll-animate ${
                 leftVisible ? 'scroll-animate-visible stagger-2' : ''
               }`}
             >
-              <div className="flex items-center gap-3 mb-8">
+              <div className="flex items-center gap-3 mb-5">
                 <Rocket className="h-6 w-6 text-primary" />
                 <h3 className="text-2xl font-bold">What I Work On</h3>
               </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 {technicalAreas.map((area, index) => {
                   const Icon = area.icon;
 
@@ -205,15 +203,15 @@ const AboutSection = () => {
           </div>
 
           {/* Right column */}
-          <div ref={rightRef} className="space-y-12">
+          <div ref={rightRef} className="space-y-6">
 
             {/* Professional experience */}
             <div
-              className={`glass-panel p-8 rounded-2xl scroll-animate ${
+              className={`glass-panel p-5 sm:p-6 rounded-2xl scroll-animate ${
                 rightVisible ? 'scroll-animate-visible stagger-1' : ''
               }`}
             >
-              <div className="flex items-center gap-3 mb-8">
+              <div className="flex items-center gap-3 mb-5">
                 <Briefcase className="h-6 w-6 text-primary" />
                 <h3 className="text-2xl font-bold">
                   Professional Experience
@@ -243,18 +241,18 @@ const AboutSection = () => {
 
             {/* Independent projects */}
             <div
-              className={`glass-panel p-8 rounded-2xl scroll-animate ${
+              className={`glass-panel p-5 sm:p-6 rounded-2xl scroll-animate ${
                 rightVisible ? 'scroll-animate-visible stagger-2' : ''
               }`}
             >
-              <div className="flex items-center gap-3 mb-8">
+              <div className="flex items-center gap-3 mb-5">
                 <Rocket className="h-6 w-6 text-primary" />
                 <h3 className="text-2xl font-bold">
                   Independent Projects
                 </h3>
               </div>
 
-              <div className="space-y-8">
+              <div className="space-y-6">
                 {projects.map((project) => (
                   <div key={project.name}>
                     <span className="text-xs text-primary font-semibold uppercase tracking-wide">
@@ -279,16 +277,16 @@ const AboutSection = () => {
 
             {/* Values */}
             <div
-              className={`glass-panel p-8 rounded-2xl scroll-animate ${
+              className={`glass-panel p-5 sm:p-6 rounded-2xl scroll-animate ${
                 rightVisible ? 'scroll-animate-visible stagger-3' : ''
               }`}
             >
-              <div className="flex items-center gap-3 mb-8">
+              <div className="flex items-center gap-3 mb-5">
                 <Users className="h-6 w-6 text-primary" />
                 <h3 className="text-2xl font-bold">My Approach</h3>
               </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 {values.map((value) => (
                   <div
                     key={value.title}
@@ -310,7 +308,7 @@ const AboutSection = () => {
 
         {/* Contact CTA */}
         <div
-          className={`text-center mt-16 scroll-animate ${
+          className={`text-center mt-10 scroll-animate ${
             aboutVisible ? 'scroll-animate-visible stagger-4' : ''
           }`}
         >
