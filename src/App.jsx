@@ -5,7 +5,6 @@ import AboutSection from "@/sections/About";
 import Contact from "@/sections/Contact";
 import HeroSection from "@/sections/Hero";
 import Projects from "@/sections/Projects";
-import Testimonials from "@/sections/Testimonials";
 import Certifications from "@/sections/Certifications";
 import CookieConsent from "@/components/CookieConsent";
 
@@ -17,7 +16,6 @@ function App() {
       <AboutSection />
       <Projects />
       <Certifications />
-      <Testimonials />
       <Contact />
       <Footer />
       <CookieConsent />

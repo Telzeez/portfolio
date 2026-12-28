@@ -107,10 +107,10 @@ const Contact = () => {
   ];
 
   return (
-    <section id="contact" className="py-20 px-4 md:px-8 bg-background">
+    <section id="contact" className="py-14 md:py-16 px-4 md:px-8 bg-background">
       <div className="max-w-7xl mx-auto">
         {/* Section Header */}
-        <div className="text-center mb-16 animate-fade-up">
+        <div className="text-center mb-10 animate-fade-up">
           <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary/10 text-primary border border-primary/20 mb-6">
             <MessageSquare className="h-4 w-4" />
             <span className="text-sm font-medium">Get in Touch</span>
@@ -124,11 +124,11 @@ const Contact = () => {
           </p>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-12">
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 lg:gap-8">
           {/* Left Column - Contact Info & Social */}
-          <div className="space-y-8">
+          <div className="space-y-6">
             {/* Contact Information */}
-            <div className="glass-panel p-8 rounded-2xl animate-fade-up delay-100">
+            <div className="glass-panel p-5 sm:p-6 rounded-2xl animate-fade-up delay-100">
               <h3 className="text-2xl font-bold mb-8">Contact Information</h3>
               <div className="space-y-6">
                 {contactInfo.map((item, index) => (
@@ -169,7 +169,7 @@ const Contact = () => {
             </div>
 
             {/* Social Links */}
-            <div className="glass-panel p-8 rounded-2xl animate-fade-up delay-200">
+            <div className="glass-panel p-5 sm:p-6 rounded-2xl animate-fade-up delay-200">
               <h3 className="text-2xl font-bold mb-6">Connect with Me</h3>
               <p className="text-muted-foreground mb-6">
                 Follow me on social media for updates, insights, and more.
@@ -209,7 +209,7 @@ const Contact = () => {
 
           {/* Right Column - Contact Form */}
           <div className="lg:col-span-2">
-            <div className="glass-panel p-8 rounded-2xl animate-fade-up delay-400">
+            <div className="glass-panel p-5 sm:p-6 rounded-2xl animate-fade-up delay-400">
               <h3 className="text-2xl font-bold mb-8">Send a Message</h3>
 
               {/* Status Message - Shows Formspree success/error */}
@@ -410,30 +410,6 @@ const Contact = () => {
           </div>
         </div>
 
-        {/* Newsletter Signup */}
-        <div className="mt-20 text-center animate-fade-up delay-700">
-          <div className="inline-flex flex-col items-center glass-container p-8 rounded-2xl max-w-2xl mx-auto w-full">
-            <Mail className="h-10 w-10 text-primary mb-4 shrink-0" />
-            <h3 className="text-2xl font-bold mb-3 truncate">Stay Updated</h3>
-            <p className="text-muted-foreground mb-6 max-w-md mx-auto wrap-break-word">
-              Subscribe to my newsletter for development tips, project updates,
-              and career insights.
-            </p>
-            <form className="w-full max-w-md mx-auto flex flex-col sm:flex-row gap-3">
-              <input
-                type="email"
-                placeholder="Your email address"
-                className="flex-1 px-4 py-3 rounded-lg border border-border bg-background focus:border-primary outline-none min-w-0"
-              />
-              <button
-                type="submit"
-                className="btn-primary whitespace-nowrap shrink-0"
-              >
-                Subscribe
-              </button>
-            </form>
-          </div>
-        </div>
       </div>
     </section>
   );

@@ -16,11 +16,11 @@ const HeroSection = () => {
   const profileImage = "/Heroimage.webp";
 
   const [contentRef, contentVisible] = useScrollAnimation({
-    threshold: 0.3,
+    threshold: 0.1,
   });
 
   const [imageRef, imageVisible] = useScrollAnimation({
-    threshold: 0.3,
+    threshold: 0.1,
   });
 
   const techStack = [
@@ -52,13 +52,13 @@ const HeroSection = () => {
   return (
     <section
       id="home"
-      className="min-h-screen flex items-center pt-16 pb-20 px-4 md:px-8 transition-all duration-500 mt-4"
+      className="flex items-center pt-24 pb-14 md:pt-28 md:pb-16 px-4 md:px-8 transition-all duration-500"
     >
       <div className="max-w-7xl mx-auto w-full">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+        <div className="grid grid-cols-1 lg:grid-cols-[1.15fr_0.85fr] gap-8 lg:gap-12 items-center">
 
           {/* Hero content */}
-          <div ref={contentRef} className="space-y-8">
+          <div ref={contentRef} className="space-y-6">
 
             <div
               className={`scroll-animate ${
@@ -204,7 +204,7 @@ const HeroSection = () => {
                   : ""
               }`}
             >
-              <div className="relative w-80 h-80 md:w-96 md:h-96 mx-auto">
+              <div className="relative w-72 h-72 sm:w-80 sm:h-80 md:w-96 md:h-96 mx-auto">
 
                 {imageError ? (
                   <div className="w-full h-full rounded-3xl border-4 border-background shadow-2xl flex items-center justify-center bg-gradient-to-br from-primary/20 to-primary/5">
