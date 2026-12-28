@@ -10,6 +10,8 @@ import {
   Code2,
   Cpu,
   Workflow,
+  Boxes,
+  BrainCircuit,
 } from 'lucide-react';
 import useScrollAnimation from '@/hooks/useScrollAnimation';
 
@@ -43,6 +45,18 @@ const AboutSection = () => {
       technologies: 'ESP32, MQTT, Electronics',
       icon: Cpu,
     },
+    {
+      title: 'AI & Document Processing',
+      description: 'Integrating AI services and building document extraction workflows.',
+      technologies: 'Python, FastAPI, OpenAI API, OCR',
+      icon: BrainCircuit,
+    },
+    {
+      title: 'DevOps & Delivery',
+      description: 'Containerizing applications and streamlining build and deployment workflows.',
+      technologies: 'Docker, Docker Compose, CI/CD, Vercel, Render',
+      icon: Boxes,
+    },
   ];
 
   const experience = {
@@ -59,7 +73,7 @@ const AboutSection = () => {
       category: 'Education Technology',
       description:
         'A learning and assessment platform with computer-based testing, question management and role-based access.',
-      technologies: 'Next.js, React, TypeScript, NestJS, PostgreSQL',
+      technologies: 'Next.js, React, TypeScript, NestJS, PostgreSQL, Docker, Python, OCR',
     },
     {
       name: 'PAYGO',
