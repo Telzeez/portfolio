@@ -52,10 +52,10 @@ const HeroSection = () => {
   return (
     <section
       id="home"
-      className="flex items-center pt-24 pb-14 md:pt-28 md:pb-16 px-4 md:px-8 transition-all duration-500"
+      className="flex items-center pt-24 pb-14 md:pt-28 md:pb-20 px-4 sm:px-6 lg:px-8 transition-all duration-500"
     >
       <div className="max-w-7xl mx-auto w-full">
-        <div className="grid grid-cols-1 lg:grid-cols-[1.15fr_0.85fr] gap-8 lg:gap-12 items-center">
+        <div className="grid min-w-0 grid-cols-1 lg:grid-cols-[minmax(0,1.15fr)_minmax(320px,0.85fr)] gap-10 lg:gap-14 items-center">
 
           {/* Hero content */}
           <div ref={contentRef} className="space-y-6">
@@ -67,10 +67,10 @@ const HeroSection = () => {
                   : ""
               }`}
             >
-              <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary/10 text-primary border border-primary/20">
+              <div className="mx-auto lg:mx-0 inline-flex max-w-full flex-wrap items-center justify-center gap-2 px-4 py-2 rounded-full bg-primary/10 text-primary border border-primary/20 text-center">
                 <Code size={20} />
                 <Layers size={20} />
-                <span className="text-sm font-medium">
+                <span className="text-xs sm:text-sm font-medium leading-snug">
                   Electrical & Electronics Engineer | Software Developer
                 </span>
               </div>
@@ -114,7 +114,7 @@ const HeroSection = () => {
             </div>
 
             <p
-              className={`text-lg text-muted-foreground leading-relaxed max-w-2xl scroll-animate ${
+              className={`mx-auto lg:mx-0 max-w-2xl text-center lg:text-left text-base sm:text-lg text-muted-foreground leading-relaxed scroll-animate ${
                 contentVisible
                   ? "scroll-animate-visible stagger-4"
                   : ""
@@ -129,7 +129,7 @@ const HeroSection = () => {
 
             {/* Primary actions */}
             <div
-              className={`flex flex-col sm:flex-row gap-4 scroll-animate ${
+              className={`mx-auto lg:mx-0 flex w-full max-w-lg flex-col sm:flex-row justify-center lg:justify-start gap-3 sm:gap-4 scroll-animate ${
                 contentVisible
                   ? "scroll-animate-visible stagger-5"
                   : ""
@@ -137,7 +137,7 @@ const HeroSection = () => {
             >
               <button
                 onClick={handleContactClick}
-                className="btn-primary flex items-center justify-center gap-2 group hover:scale-105 transition-transform duration-300"
+                className="btn-primary w-full sm:w-auto sm:min-w-40 flex items-center justify-center gap-2 group"
               >
                 <Mail className="h-4 w-4" />
                 Contact Me
@@ -146,7 +146,7 @@ const HeroSection = () => {
 
               <button
                 onClick={handleDownloadResume}
-                className="btn-secondary flex items-center justify-center gap-2 hover:scale-105 transition-transform duration-300"
+                className="btn-secondary w-full sm:w-auto sm:min-w-40 flex items-center justify-center gap-2"
               >
                 <Download className="h-4 w-4" />
                 Download CV
@@ -155,17 +155,17 @@ const HeroSection = () => {
 
             {/* Technical stack */}
             <div
-              className={`scroll-animate ${
+              className={`mx-auto lg:mx-0 max-w-2xl scroll-animate ${
                 contentVisible
                   ? "scroll-animate-visible stagger-6"
                   : ""
               }`}
             >
-              <p className="text-sm text-muted-foreground mb-3">
+              <p className="text-center lg:text-left text-sm text-muted-foreground mb-3">
                 Technologies and tools I work with:
               </p>
 
-              <div className="relative overflow-hidden">
+              <div className="relative overflow-hidden" aria-label="Technologies and tools">
                 <div className="flex animate-scroll-left w-max gap-2">
                   {[...techStack, ...techStack].map((tech, index) => (
                     <span

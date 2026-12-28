@@ -257,12 +257,12 @@ const filters = [
         </div>
 
         {/* Filter Buttons */}
-        <div className="flex flex-wrap gap-2 justify-center mb-8 animate-fade-up delay-100">
+        <div className="mx-auto flex max-w-4xl flex-wrap gap-2 justify-center mb-8 animate-fade-up delay-100">
           {filters.map((filter) => (
             <button
               key={filter.id}
               onClick={() => setActiveFilter(filter.id)}
-              className={`flex items-center gap-2 px-4 py-2 rounded-full border transition-all duration-300 ${
+              className={`min-h-10 flex items-center justify-center gap-2 px-3 sm:px-4 py-2 text-sm rounded-full border transition-colors duration-200 ${
                 activeFilter === filter.id
                   ? "bg-primary text-primary-foreground border-primary shadow-lg shadow-primary/20"
                   : "border-border bg-background text-foreground hover:border-primary/50 hover:bg-secondary"
@@ -284,11 +284,11 @@ const filters = [
         </div>
 
         {/* Projects Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+        <div className="grid min-w-0 grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5 lg:gap-6">
           {visibleProjects.map((project, index) => (
             <div
               key={project.id}
-              className={`group glass-panel rounded-2xl overflow-hidden border border-border hover:border-primary/40 transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-primary/10 animate-fade-up`}
+              className={`group glass-panel flex min-w-0 flex-col rounded-2xl overflow-hidden border border-border hover:border-primary/40 transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-primary/10 animate-fade-up`}
               style={{ animationDelay: `${index * 100}ms` }}
             >
               {/* Project Image */}
@@ -333,9 +333,9 @@ const filters = [
               </div>
 
               {/* Project Content */}
-              <div className="p-5">
-                <div className="flex items-start justify-between mb-4">
-                  <h3 className="text-lg md:text-xl font-bold group-hover:text-primary transition-colors">
+              <div className="flex flex-1 flex-col p-5">
+                <div className="flex min-w-0 items-start justify-between gap-3 mb-4">
+                  <h3 className="min-w-0 text-lg md:text-xl font-bold leading-snug group-hover:text-primary transition-colors">
                     {project.title}
                   </h3>
                   <ArrowUpRight className="h-5 w-5 text-muted-foreground group-hover:text-primary transition-colors" />
@@ -376,13 +376,13 @@ const filters = [
                 </div>
 
                 {/* Action Buttons */}
-                <div className="flex gap-2 md:gap-3">
+                <div className="mt-auto flex flex-col sm:flex-row gap-2 md:gap-3 pt-2">
                   {project.github && (
                   <a
                     href={project.github}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex-1 btn-secondary flex items-center justify-center gap-2 group/btn"
+                    className="w-full flex-1 btn-secondary flex items-center justify-center gap-2 group/btn"
                   >
                     <Github className="h-4 w-4" />
                     <span>Code</span>
@@ -393,7 +393,7 @@ const filters = [
                     href={project.live}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex-1 btn-primary flex items-center justify-center gap-2 group/btn"
+                    className="w-full flex-1 btn-primary flex items-center justify-center gap-2 group/btn"
                   >
                     <ExternalLink className="h-4 w-4" />
                     <span>Live Demo</span>
@@ -440,7 +440,7 @@ const filters = [
         {/* Call to Action */}
         <div className="text-center mt-12 animate-fade-up delay-500">
           <div className="inline-flex flex-col md:flex-row items-center gap-6 glass-container p-8 rounded-2xl max-w-3xl mx-auto">
-            <div className="text-left">
+            <div className="min-w-0 text-center md:text-left">
               <div className="flex items-center gap-3 mb-3">
                 <Users className="h-6 w-6 text-primary" />
                 <h3 className="text-2xl font-bold">Want to Collaborate?</h3>
@@ -450,7 +450,7 @@ const filters = [
                 life with modern technologies and best practices.
               </p>
             </div>
-            <a href="#contact" className="btn-primary whitespace-nowrap">
+            <a href="#contact" className="btn-primary w-full md:w-auto justify-center whitespace-nowrap">
               Start a Project
             </a>
           </div>

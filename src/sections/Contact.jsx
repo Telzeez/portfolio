@@ -124,12 +124,12 @@ const Contact = () => {
           </p>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 lg:gap-8">
+        <div className="grid min-w-0 grid-cols-1 lg:grid-cols-[minmax(280px,0.9fr)_minmax(0,2.1fr)] gap-5 lg:gap-8 items-start">
           {/* Left Column - Contact Info & Social */}
           <div className="space-y-6">
             {/* Contact Information */}
             <div className="glass-panel p-5 sm:p-6 rounded-2xl animate-fade-up delay-100">
-              <h3 className="text-2xl font-bold mb-8">Contact Information</h3>
+              <h3 className="text-xl sm:text-2xl font-bold mb-6">Contact Information</h3>
               <div className="space-y-6">
                 {contactInfo.map((item, index) => (
                   <a
@@ -146,7 +146,7 @@ const Contact = () => {
 
                     {/* Text Container - Allow text wrapping */}
                     <div className="flex-1 min-w-0">
-                      <h4 className="font-bold text-base mb-1 group-hover:text-primary transition-colors truncate">
+                      <h4 className="font-bold text-base mb-1 group-hover:text-primary transition-colors">
                         {item.title}
                       </h4>
                       {/* Email with responsive text size */}
@@ -159,7 +159,7 @@ const Contact = () => {
                       >
                         {item.details}
                       </p>
-                      <p className="text-sm text-muted-foreground truncate">
+                      <p className="text-sm text-muted-foreground leading-snug">
                         {item.subtitle}
                       </p>
                     </div>
@@ -174,18 +174,18 @@ const Contact = () => {
               <p className="text-muted-foreground mb-6">
                 Follow me on social media for updates, insights, and more.
               </p>
-              <div className="flex flex-wrap gap-3">
+              <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-2 xl:grid-cols-4 gap-2 sm:gap-3">
                 {socialLinks.map((social, index) => (
                   <a
                     key={index}
                     href={social.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className={`flex items-center gap-2 px-4 py-3 rounded-lg border border-border bg-background hover:scale-105 transition-all duration-300 ${social.color}`}
+                    className={`min-w-0 flex items-center justify-center gap-2 px-3 py-3 rounded-lg border border-border bg-background text-sm transition-colors ${social.color}`}
                     aria-label={`Follow on ${social.platform}`}
                   >
                     <social.icon className="h-5 w-5 shrink-0" />
-                    <span className="font-medium truncate">
+                    <span className="font-medium min-w-0">
                       {social.platform}
                     </span>
                   </a>
@@ -194,12 +194,12 @@ const Contact = () => {
             </div>
 
             {/* Response Time */}
-            <div className="glass-panel p-6 rounded-2xl animate-fade-up delay-300">
+            <div className="glass-panel p-5 sm:p-6 rounded-2xl animate-fade-up delay-300">
               <div className="flex items-center gap-3">
                 <CheckCircle className="h-5 w-5 text-green-500 shrink-0" />
                 <div className="min-w-0">
-                  <h4 className="font-bold truncate">Quick Response</h4>
-                  <p className="text-sm text-muted-foreground truncate">
+                  <h4 className="font-bold">Quick Response</h4>
+                  <p className="text-sm text-muted-foreground leading-snug">
                     I typically respond within 24 hours
                   </p>
                 </div>
@@ -210,7 +210,7 @@ const Contact = () => {
           {/* Right Column - Contact Form */}
           <div className="lg:col-span-2">
             <div className="glass-panel p-5 sm:p-6 rounded-2xl animate-fade-up delay-400">
-              <h3 className="text-2xl font-bold mb-8">Send a Message</h3>
+              <h3 className="text-xl sm:text-2xl font-bold mb-6">Send a Message</h3>
 
               {/* Status Message - Shows Formspree success/error */}
               {(state.succeeded || state.errors) && (
@@ -241,8 +241,8 @@ const Contact = () => {
                 </div>
               )}
 
-              <form onSubmit={handleSubmit} className="space-y-6">
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <form onSubmit={handleSubmit} className="space-y-5 sm:space-y-6">
+                <div className="grid min-w-0 grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6">
                   {/* Name Field */}
                   <div className="min-w-0">
                     <label
