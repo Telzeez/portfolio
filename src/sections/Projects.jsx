@@ -113,7 +113,7 @@ const Projects = () => {
         "Stripe",
       ],
       image: "/projects/ecommerce.webp",
-      github: "https://github.com/Telzeez/portfolio",
+      github: "",
       live: "https://husniyyah-luxe-design.vercel.app/",
       featured: true,
       year: "2025",
@@ -147,30 +147,6 @@ const Projects = () => {
         "Resource Sharing",
         "REST API",
         "Database Integration",
-      ],
-    },
-    {
-      id: 6,
-      title: "Social Media Analytics Dashboard",
-      description:
-        "An analytics dashboard for tracking social media performance, exploring engagement metrics, and generating data-driven reports.",
-      category: "fullstack",
-      tags: [
-        "React",
-        "Express",
-        "PostgreSQL",
-        "D3.js",
-      ],
-      image: "/projects/dashboard.jpg",
-      github: "https://github.com/Telzeez/social-dashboard",
-      live: "https://dashboard-demo.com",
-      featured: false,
-      year: "2026",
-      highlights: [
-        "Data Visualization",
-        "Performance Analytics",
-        "Interactive Charts",
-        "Report Generation",
       ],
     },
     {
@@ -220,76 +196,6 @@ const Projects = () => {
         "Project Showcase",
       ],
     },
-    {
-      id: 9,
-      title: "Task Management Application",
-      description:
-        "A task management interface designed to help users organize projects, manage tasks, and coordinate work through an interactive workflow.",
-      category: "frontend",
-      tags: [
-        "React",
-        "TypeScript",
-        "Tailwind CSS",
-        "Drag and Drop",
-      ],
-      image: "/projects/taskapp.jpg",
-      github: "https://github.com/Telzeez/task-app",
-      live: "https://taskapp-demo.com",
-      featured: false,
-      year: "2025",
-      highlights: [
-        "Drag-and-Drop Interface",
-        "Task Organization",
-        "Project Management",
-        "Interactive UI",
-      ],
-    },
-    {
-      id: 10,
-      title: "AI Content Generator",
-      description:
-        "An AI-powered content creation application designed to help users generate written content and explore automated creative workflows.",
-      category: "ai",
-      tags: [
-        "Python",
-        "FastAPI",
-        "React",
-        "OpenAI",
-      ],
-      image: "/projects/ai-tool.jpg",
-      github: "https://github.com/username/ai-generator",
-      live: "https://ai-demo.com",
-      featured: false,
-      year: "2026",
-      highlights: [
-        "AI Integration",
-        "Automated Content Generation",
-        "API Integration",
-      ],
-    },
-    {
-      id: 11,
-      title: "Weather Dashboard",
-      description:
-        "A weather application presenting current conditions and forecasts through location-based data and an interactive dashboard.",
-      category: "frontend",
-      tags: [
-        "Next.js",
-        "Weather API",
-        "Chart.js",
-        "Geolocation",
-      ],
-      image: "/projects/weather.jpg",
-      github: "https://github.com/Telzeez/weather-app",
-      live: "https://weather-demo.com",
-      featured: false,
-      year: "2025",
-      highlights: [
-        "Weather API Integration",
-        "Location-Based Forecasts",
-        "Data Visualization",
-      ],
-    },
   ];
 
 
@@ -316,7 +222,7 @@ const filters = [
     label: "AI/ML",
     count: projects.filter((p) => p.category === "ai").length,
   },
-];
+].filter((filter) => filter.id === "all" || filter.count > 0);
 
   let filteredProjects = projects;
 
@@ -333,10 +239,10 @@ const filters = [
     : filteredProjects.slice(0, initialCount);
 
   return (
-    <section id="projects" className="py-20 px-4 md:px-8 bg-background">
+    <section id="projects" className="py-14 md:py-16 px-4 md:px-8 bg-background">
       <div className="max-w-7xl mx-auto">
         {/* Section Header */}
-        <div className="text-center mb-16 animate-fade-up">
+        <div className="text-center mb-10 animate-fade-up">
           <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary/10 text-primary border border-primary/20 mb-6">
             <Code className="h-4 w-4" />
             <span className="text-sm font-medium">Portfolio</span>
@@ -351,7 +257,7 @@ const filters = [
         </div>
 
         {/* Filter Buttons */}
-        <div className="flex flex-wrap gap-3 justify-center mb-12 animate-fade-up delay-100">
+        <div className="flex flex-wrap gap-2 justify-center mb-8 animate-fade-up delay-100">
           {filters.map((filter) => (
             <button
               key={filter.id}
@@ -378,11 +284,11 @@ const filters = [
         </div>
 
         {/* Projects Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
           {visibleProjects.map((project, index) => (
             <div
               key={project.id}
-              className={`group glass-panel rounded-2xl overflow-hidden border border-border hover:border-primary/30 transition-all duration-500 hover:scale-105 hover:shadow-2xl hover:shadow-primary/10 animate-fade-up`}
+              className={`group glass-panel rounded-2xl overflow-hidden border border-border hover:border-primary/40 transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-primary/10 animate-fade-up`}
               style={{ animationDelay: `${index * 100}ms` }}
             >
               {/* Project Image */}
@@ -427,7 +333,7 @@ const filters = [
               </div>
 
               {/* Project Content */}
-              <div className="p-4 md:p-6">
+              <div className="p-5">
                 <div className="flex items-start justify-between mb-4">
                   <h3 className="text-lg md:text-xl font-bold group-hover:text-primary transition-colors">
                     {project.title}
@@ -440,7 +346,7 @@ const filters = [
                 </p>
 
                 {/* Highlights - hidden on mobile to reduce height */}
-                <div className="hidden md:block mb-6">
+                <div className="mb-5">
                   <div className="flex items-center gap-2 mb-3">
                     <Zap className="h-4 w-4 text-primary" />
                     <span className="text-sm font-medium">Key Features</span>
@@ -471,6 +377,7 @@ const filters = [
 
                 {/* Action Buttons */}
                 <div className="flex gap-2 md:gap-3">
+                  {project.github && (
                   <a
                     href={project.github}
                     target="_blank"
@@ -480,6 +387,8 @@ const filters = [
                     <Github className="h-4 w-4" />
                     <span>Code</span>
                   </a>
+                  )}
+                  {project.live && (
                   <a
                     href={project.live}
                     target="_blank"
@@ -489,6 +398,7 @@ const filters = [
                     <ExternalLink className="h-4 w-4" />
                     <span>Live Demo</span>
                   </a>
+                  )}
                 </div>
               </div>
             </div>
@@ -528,7 +438,7 @@ const filters = [
         )}
 
         {/* Call to Action */}
-        <div className="text-center mt-20 animate-fade-up delay-500">
+        <div className="text-center mt-12 animate-fade-up delay-500">
           <div className="inline-flex flex-col md:flex-row items-center gap-6 glass-container p-8 rounded-2xl max-w-3xl mx-auto">
             <div className="text-left">
               <div className="flex items-center gap-3 mb-3">
