@@ -376,7 +376,7 @@ const filters = [
                 </div>
 
                 {/* Action Buttons */}
-                <div className="mt-auto flex flex-col xs:flex-row gap-2 md:gap-3 pt-2">
+                <div className="mt-auto flex flex-col sm:flex-row gap-2 md:gap-3 pt-2">
                   {project.github && (
                   <a
                     href={project.github}
