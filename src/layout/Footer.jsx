@@ -7,7 +7,7 @@ import {
   Twitter,
   Instagram,
   Mail,
-  MapPin,
+  Globe,
 } from "lucide-react";
 import new_logo from "@/assets/images/new_logo.svg";
 
@@ -130,8 +130,8 @@ const Footer = () => {
               <span className="break-all">abdlazeezolasunkanmi@gmail.com</span>
             </a>
             <div className="mt-4 flex items-center gap-3 text-sm text-slate-600 dark:text-slate-400">
-              <MapPin size={17} className="shrink-0 text-blue-700 dark:text-blue-400" />
-              <span>Ibadan, Nigeria · Open to remote opportunities</span>
+              <Globe size={17} className="shrink-0 text-blue-700 dark:text-blue-400" />
+              <span>Remote-first · Open to international projects and collaborations</span>
             </div>
             <p className="mt-4 text-sm leading-6 text-slate-500 dark:text-slate-500">
               Software development · Systems integration · Embedded technology
