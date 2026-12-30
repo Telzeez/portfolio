@@ -3,7 +3,7 @@ import { useForm, ValidationError } from "@formspree/react";
 import {
   Mail,
   Phone,
-  MapPin,
+  Globe,
   Send,
   CheckCircle,
   AlertCircle,
@@ -91,11 +91,11 @@ const Contact = () => {
       action: "tel:+2349016971707",
     },
     {
-      icon: MapPin,
-      title: "Location",
-      details: "Ibadan, Nigeria",
-      subtitle: "Available for remote work",
-      action: "https://maps.google.com",
+      icon: Globe,
+      title: "Remote Collaboration",
+      details: "Available Worldwide",
+      subtitle: "Remote projects and international teams",
+      action: "mailto:abdlazeezolasunkanmi@gmail.com",
     },
     {
       icon: Calendar,
