@@ -154,7 +154,7 @@ const AboutSection = () => {
                 <p>
                   I'm <span className="text-primary font-semibold">Abdlazeez</span>,
                   an Electrical & Electronics Engineer and Software Developer
-                  based in Nigeria.
+                  open to collaborating with teams and clients worldwide.
                 </p>
 
                 <p>
